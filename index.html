@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>叠色 · 图像风格迁移</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<header><strong><img src="mark.svg">叠色</strong><nav><a href="#desk">创作台</a><a href="#works">作品库</a><button id="online">检查在线服务</button></nav></header>
+<main><section id="desk"><article><small>STYLE STUDIO　 /　01</small><h1>用画笔重绘照片</h1>
+<p>选一张照片，再选一幅喜欢的画。</p>
+<div class="pair"><label><img id="a" src="bled.jpg">更换原图 ＋<input type="file" accept="image/*" hidden></label><label><img id="b" src="lilies.jpg">更换风格 ＋<input type="file" accept="image/*" hidden></label></div>
+<div class="row"><button data-img="lilies.jpg">睡莲</button><button data-img="wave.jpg">神奈川冲浪里</button></div>
+<label>迁移模型<select id="model"><option value="microast">MicroAST · 快速</option><option value="adain">AdaIN · 经典</option><option value="dual">双模型对比</option></select></label>
+<div class="row">风格强度 <output>85%</output></div><input id="power" type="range" min="1" max="100" value="85">
+<button id="run">生成作品　↗</button><p id="hint" role="status">本地模式 · 图片仅保存在当前浏览器</p></article>
+<aside><div class="row"><b id="caption">原图预览</b><button id="compare">查看原图</button></div><div id="view"><img id="preview" src="bled.jpg"></div><div class="row" id="results"></div></aside></section>
+<div class="row"><h2 id="works">本机作品库</h2><span id="count"></span></div><div id="gallery"></div>
+<footer><span id="availability">正在检查云端服务…</span>　<a href="credits.html">素材与许可</a></footer></main>
+<dialog><h2>在线工作台</h2><p id="message"></p><button id="retry">重新检查</button> <button onclick="this.parentNode.close()">返回</button></dialog>
+<script src="ort.wasm.min.js"></script><script src="app.js"></script></html>
