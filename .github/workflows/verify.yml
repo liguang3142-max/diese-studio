@@ -1,0 +1,23 @@
+name: Public visitor check
+on:
+  push:
+    branches: [verify-public]
+permissions: {}
+jobs:
+  visitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify published endpoint and CORS
+        run: |
+          curl --max-time 20 -fsS https://liguang3142-max.github.io/diese-studio/endpoint.json -o endpoint.json
+          url=$(node -p "require('./endpoint.json').url")
+          [[ "$url" =~ ^https://[a-z0-9-]+\.trycloudflare\.com$ ]]
+          curl -fsS --max-time 20 -D headers -H 'Origin: https://liguang3142-max.github.io' "$url/status" -o status.json
+          grep -i '^Access-Control-Allow-Origin: https://liguang3142-max.github.io' headers
+          node -e "let s=require('./status.json');if(!s.ready||s.app!=='diese-studio')process.exit(1)"
+      - name: Browser test with public example pictures
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          curl --max-time 20 -fsS "https://raw.githubusercontent.com/liguang3142-max/diese-studio/$GITHUB_SHA/visitor.cjs" -o visitor.cjs
+          node visitor.cjs
